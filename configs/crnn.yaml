@@ -1,0 +1,43 @@
+# CRNN model configuration
+# Inherits from default.yaml; values here override defaults.
+
+model:
+  name: crnn
+  backbone: vgg  # vgg, resnet18
+  cnn:
+    # VGG-style backbone
+    channels: [64, 128, 256, 256, 512, 512, 512]
+    kernels: [3, 3, 3, 3, 3, 3, 3]
+    strides: [1, 1, 1, 1, 1, 1, 1]
+    paddings: [1, 1, 1, 1, 1, 1, 1]
+    pool_kernels: [[2,2], [2,2], [2,1], [2,1], null, null, null]
+    pool_strides: [[2,2], [2,2], [2,1], [2,1], null, null, null]
+    batch_norm: true
+    dropout: 0.2
+  rnn:
+    type: lstm  # lstm, gru
+    hidden_size: 256
+    num_layers: 2
+    bidirectional: true
+    dropout: 0.3
+  head:
+    dropout: 0.3
+
+training:
+  epochs: 150
+  batch_size: 32
+  lr: 0.001
+  optimizer: adam  # adam, adamw, sgd
+  weight_decay: 0.0001
+  scheduler:
+    name: cosine
+    warmup_epochs: 5
+    min_lr: 0.000001
+  early_stopping:
+    patience: 20
+    metric: val_cer
+    mode: min
+
+inference:
+  decoder: greedy  # greedy, beam_search
+  beam_width: 10
