@@ -51,7 +51,7 @@ orohandwriting/
 
 ```bash
 # Clone the repository
-git clone <repo-url> orohandwriting
+git clone https://github.com/fahamijemal/orohandwriting
 cd orohandwriting
 
 # Create a virtual environment
@@ -155,6 +155,6 @@ If you use this system in your research, please cite:
 @software{orohandwriting2026,
   title={OroHandwriting: Afaan Oromo Handwriting Recognition System},
   year={2026},
-  url={https://github.com/orohandwriting}
+  url={https://github.com/fahamijemal/orohandwriting}
 }
 ```
